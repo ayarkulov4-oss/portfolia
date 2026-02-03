@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Portfolio | Ayarkulov</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+        :root {
+            --bg-color: #030712;
+            --text-color: #e2e8f0;
+            --card-bg: rgba(17, 24, 39, 0.7);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --grid-color: rgba(79, 70, 229, 0.1);
+            --canvas-stroke: rgba(255, 255, 255, 0.5);
+        }
+
+        .light-mode {
+            --bg-color: #f8fafc;
+            --text-color: #0f172a;
+            --card-bg: rgba(255, 255, 255, 0.8);
+            --border-color: rgba(0, 0, 0, 0.1);
+            --grid-color: rgba(79, 70, 229, 0.05);
+            --canvas-stroke: rgba(0, 0, 0, 0.2);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.5s ease, color 0.5s ease;
+            overflow-x: hidden;
+        }
+
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.4;
+        }
+
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+            transition: background 0.5s ease, border 0.5s ease;
+        }
+
+        .bg-grid {
+            background-image: radial-gradient(var(--grid-color) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #818cf8 0%, #c084fc 50%, #fb7185 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-color);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #374151;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4f46e5;
+        }
+
+        #theme-toggle {
+            cursor: pointer;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+
+<body class="bg-grid">
+
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Navigatsiya -->
+    <nav class="fixed top-0 w-full z-[100] transition-all duration-300 px-6 py-4" id="navbar">
+        <div class="max-w-7xl mx-auto flex justify-between items-center glass-card px-8 py-3 rounded-2xl">
+            <a href="#" class="text-xl font-extrabold tracking-tighter gradient-text">
+                Ayarkulov
+            </a>
+
+            <div class="hidden md:flex space-x-8 text-sm font-semibold uppercase tracking-wider items-center">
+                <a href="#home" class="hover:text-indigo-400 transition-colors">Asosiy</a>
+                <a href="#about" class="hover:text-indigo-400 transition-colors">Men haqimda</a>
+                <a href="#skills" class="hover:text-indigo-400 transition-colors">Ko'nikmalar</a>
+                <a href="#projects" class="hover:text-indigo-400 transition-colors">Loyihalar</a>
+                <a href="#contact" class="hover:text-indigo-400 transition-colors">Bog'lanish</a>
+
+                <div id="theme-toggle" class="glass-card hover:bg-indigo-500/10">
+                    <i class="fas fa-moon text-indigo-400 text-lg" id="theme-icon"></i>
+                </div>
+            </div>
+
+            <a href="#contact"
+                class="hidden md:block bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2 rounded-xl font-bold transition-all text-sm">
+                Bog'lanish
+            </a>
+
+            <button id="menu-btn" class="md:hidden text-2xl">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center px-6 pt-20">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+            <div data-aos="fade-right" data-aos-duration="1000">
+                <div
+                    class="inline-flex items-center space-x-2 bg-indigo-500/10 border border-indigo-500/20 px-3 py-1 rounded-full mb-6">
+                    <span class="relative flex h-2 w-2">
+                        <span
+                            class="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-indigo-500"></span>
+                    </span>
+                    <span class="text-xs font-bold text-indigo-400 uppercase tracking-widest">Yangi loyihalar uchun
+                        ochiqman</span>
+                </div>
+                <h1 class="text-6xl md:text-8xl font-black mb-6 leading-none">
+                    Maftunkor <br> <span class="gradient-text">raqamli</span> <br> olam.
+                </h1>
+                <p class="opacity-70 text-lg mb-10 max-w-lg leading-relaxed">
+                    Men zamonaviy standartlar asosida yuqori samarali va vizual mukammal veb-saytlarni yaratishga
+                    ixtisoslashganman.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#projects"
+                        class="bg-indigo-600 text-white px-8 py-4 rounded-2xl font-bold hover:bg-indigo-700 transition-all transform hover:-translate-y-1">
+                        Mening saytlarim
+                    </a>
+                    <a href="#" class="glass-card px-8 py-4 rounded-2xl font-bold hover:bg-white/5 transition-all">
+                        CV yuklab olish
+                    </a>
+                </div>
+            </div>
+            <div class="relative hidden md:block" data-aos="zoom-in" data-aos-duration="1200">
+                <div class="relative z-10 floating">
+                    <!-- YANGI HERO RASMI -->
+                    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop"
+                        alt="Dasturlash"
+                        class="rounded-3xl shadow-2xl grayscale hover:grayscale-0 transition-all duration-700 border border-white/10">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Men haqimda Section -->
+    <section id="about" class="py-32 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div class="relative order-2 md:order-1" data-aos="fade-right">
+                    <div class="glass-card rounded-[3rem] p-4 aspect-square relative overflow-hidden">
+                        <!-- YANGI ABOUT RASMI -->
+                        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=800&auto=format&fit=crop"
+                            alt="Ayarkulov"
+                            class="w-full h-full object-cover rounded-[2.5rem] opacity-80 grayscale hover:grayscale-0 transition-all duration-700">
+                        <div class="absolute bottom-10 left-10 right-10 glass-card p-6 rounded-2xl border-white/10">
+                            <p class="text-sm font-bold italic">"Kod yozish — bu san'at, har bir qator esa ma'noga ega
+                                bo'lishi kerak."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="order-1 md:order-2" data-aos="fade-left">
+                    <h4 class="text-indigo-400 font-bold uppercase tracking-[0.3em] text-xs mb-4">Mening hikoyam</h4>
+                    <h2 class="text-4xl md:text-5xl font-extrabold mb-8 leading-tight">G'oyalarni <span
+                            class="gradient-text">hayotga</span> aylantiraman.</h2>
+                    <p class="opacity-70 leading-relaxed mb-6 text-lg">
+                        Salom! Mening ismim <span class="text-white font-bold">Ayarkulov</span>. Men veb-dasturlash
+                        sohasida ijodiy yechimlar yaratishga ishtiyoqi baland bo'lgan mutaxassisman. Mening ishim faqat
+                        kod yozish emas, balki foydalanuvchilarning muammolarini chiroyli va samarali vositalar orqali
+                        hal qilishdir.
+                    </p>
+                    <p class="opacity-70 leading-relaxed mb-10">
+                        Frontend texnologiyalari va UI/UX dizaynning uyg'unligi mening asosiy qurolimdir. Maqsadim —
+                        internet olamini yanada go'zal va qulayroq qilish.
+                    </p>
+
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="glass-card p-6 rounded-2xl">
+                            <h3 class="text-3xl font-black text-indigo-400 mb-1">1</h3>
+                            <p class="text-xs uppercase tracking-widest opacity-50 font-bold">Yillik tajriba</p>
+                        </div>
+                        <div class="glass-card p-6 rounded-2xl">
+                            <h3 class="text-3xl font-black text-indigo-400 mb-1">10+</h3>
+                            <p class="text-xs uppercase tracking-widest opacity-50 font-bold">Muvaffaqiyatli loyiha</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-32 px-6 bg-slate-500/5">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20" data-aos="fade-up">
+                <h2 class="text-4xl md:text-5xl font-extrabold mb-4">Mening <span
+                        class="gradient-text">Texnologiyalarim</span></h2>
+                <p class="opacity-50">G'oyalarni kodga aylantirishda foydalanadigan asosiy vositalarim.</p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-5xl mx-auto">
+                <div class="glass-card p-8 rounded-3xl text-center group hover:border-indigo-500/50 transition-all hover:-translate-y-2"
+                    data-aos="fade-up" data-aos-delay="100">
+                    <i class="fab fa-html5 text-4xl mb-4 text-orange-500"></i>
+                    <p class="font-bold">HTML5</p>
+                </div>
+                <div class="glass-card p-8 rounded-3xl text-center group hover:border-indigo-500/50 transition-all hover:-translate-y-2"
+                    data-aos="fade-up" data-aos-delay="200">
+                    <i class="fab fa-css3-alt text-4xl mb-4 text-blue-500"></i>
+                    <p class="font-bold">CSS3</p>
+                </div>
+                <div class="glass-card p-8 rounded-3xl text-center group hover:border-indigo-500/50 transition-all hover:-translate-y-2"
+                    data-aos="fade-up" data-aos-delay="300">
+                    <i class="fab fa-js text-4xl mb-4 text-yellow-400"></i>
+                    <p class="font-bold">JavaScript</p>
+                </div>
+                <div class="glass-card p-8 rounded-3xl text-center group hover:border-indigo-500/50 transition-all hover:-translate-y-2"
+                    data-aos="fade-up" data-aos-delay="400">
+                    <i class="fab fa-figma text-4xl mb-4 text-pink-500"></i>
+                    <p class="font-bold">Figma</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-32 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-20 gap-6">
+                <div data-aos="fade-right">
+                    <h2 class="text-4xl md:text-5xl font-extrabold mb-4">Mening <span
+                            class="gradient-text">saytlarim</span></h2>
+                    <p class="opacity-50 max-w-md">Men yaratgan va hozirda ishlayotgan jonli loyihalar ro'yxati.</p>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <!-- Project 1 -->
+                <div class="group relative overflow-hidden rounded-[2.5rem] glass-card" data-aos="zoom-in-up">
+                    <div class="aspect-video overflow-hidden relative">
+                        <img src="logo.png"
+                            alt="P1"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div
+                            class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <a href="https://ayarkulov4-oss.github.io/figma/"
+                                class="bg-white text-black px-6 py-3 rounded-xl font-bold flex items-center space-x-2"><span>Ko'rish</span><i
+                                    class="fas fa-external-link-alt"></i></a>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-xl font-bold mb-2">Металлобаза Волхонка</h3>
+                        <p class="opacity-60 text-sm mb-4"> Продажа кровельных материалов</p><span
+                            class="text-[10px] uppercase font-bold tracking-widest bg-indigo-500/10 px-3 py-1 rounded-full text-indigo-400">Jonli</span>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="group relative overflow-hidden rounded-[2.5rem] glass-card" data-aos="zoom-in-up"
+                    data-aos-delay="100">
+                    <div class="aspect-video overflow-hidden relative">
+                        <img src="https://avatars.mds.yandex.net/i?id=1f495f214c17657cc0b69b19382c1639069e4950-5487054-images-thumbs&n=13"
+                            alt="P2"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div
+                            class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <a href="https://ayarkulov4-oss.github.io/royalrent/    "
+                                class="bg-white text-black px-6 py-3 rounded-xl font-bold flex items-center space-x-2"><span>Ko'rish</span><i
+                                    class="fas fa-external-link-alt"></i></a>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-xl font-bold mb-2">ROYALRENT</h3>
+                        <p class="opacity-60 text-sm mb-4">Premium Avtomobillar Ijarasi</p><span
+                            class="text-[10px] uppercase font-bold tracking-widest bg-indigo-500/10 px-3 py-1 rounded-full text-indigo-400">Jonli</span>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="group relative overflow-hidden rounded-[2.5rem] glass-card" data-aos="zoom-in-up"
+                    data-aos-delay="200">
+                    <div class="aspect-video overflow-hidden relative">
+                        <img src="https://avatars.mds.yandex.net/i?id=042206239955686a57552847332fc8d1c0d6074b-4914299-images-thumbs&n=13"
+                            alt="P3"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div
+                            class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <a href="https://ayarkulov4-oss.github.io/sensorika-neww/"
+                                class="bg-white text-black px-6 py-3 rounded-xl font-bold flex items-center space-x-2"><span>Ko'rish</span><i
+                                    class="fas fa-external-link-alt"></i></a>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-xl font-bold mb-2">Sensorika Education</h3>
+                        <p class="opacity-60 text-sm mb-4">IT o&#039;quv markazi</p><span
+                            class="text-[10px] uppercase font-bold tracking-widest bg-indigo-500/10 px-3 py-1 rounded-full text-indigo-400">Dizayn</span>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="group relative overflow-hidden rounded-[2.5rem] glass-card" data-aos="zoom-in-up"
+                    data-aos-delay="300">
+                    <div class="aspect-video overflow-hidden relative">
+                        <img src="photo_2025-12-18_15-13-12.jpg"
+                            alt="P4"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div
+                            class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <a href="https://ayarkulov4-oss.github.io/12367/bosh.html"
+                                class="bg-white text-black px-6 py-3 rounded-xl font-bold flex items-center space-x-2"><span>Ko'rish</span><i
+                                    class="fas fa-external-link-alt"></i></a>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-xl font-bold mb-2">12-Maktab</h3>
+                        <p class="opacity-60 text-sm mb-4">Sifatli Ta'lim — Yorqin Kelajak</p><span
+                            class="text-[10px] uppercase font-bold tracking-widest bg-indigo-500/10 px-3 py-1 rounded-full text-indigo-400">Beta</span>
+                    </div>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="group relative overflow-hidden rounded-[2.5rem] glass-card" data-aos="zoom-in-up"
+                    data-aos-delay="400">
+                    <div class="aspect-video overflow-hidden relative">
+                        <img src="anime.png"
+                            alt="P5"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div
+                            class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <a href="https://ayarkulov4-oss.github.io/AsilMedia/"
+                                class="bg-white text-black px-6 py-3 rounded-xl font-bold flex items-center space-x-2"><span>Ko'rish</span><i
+                                    class="fas fa-external-link-alt"></i></a>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-xl font-bold mb-2">Anime olami</h3>
+                        <p class="opacity-60 text-sm mb-4">Barcha Animelar Shu Yerda</p><span
+                            class="text-[10px] uppercase font-bold tracking-widest bg-indigo-500/10 px-3 py-1 rounded-full text-indigo-400">Arxitektura</span>
+                    </div>
+                </div>
+
+                <!-- Project 6 -->
+                <div class="group relative overflow-hidden rounded-[2.5rem] glass-card" data-aos="zoom-in-up"
+                    data-aos-delay="500">
+                    <div class="aspect-video overflow-hidden relative">
+                        <img src="https://img.freepik.com/premium-vector/space-planet-logo-design-concept_761413-11415.jpg"
+                            alt="P6"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div
+                            class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <a href="https://ayarkulov4-oss.github.io/sayora/"
+                                class="bg-white text-black px-6 py-3 rounded-xl font-bold flex items-center space-x-2"><span>Ko'rish</span><i
+                                    class="fas fa-external-link-alt"></i></a>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-xl font-bold mb-2">Planets Information</h3>
+                        <p class="opacity-60 text-sm mb-4">SOLAR SYSTEM PLANETS</p><span
+                            class="text-[10px] uppercase font-bold tracking-widest bg-indigo-500/10 px-3 py-1 rounded-full text-indigo-400">Yangi</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-32 px-6 bg-slate-500/5">
+        <div class="max-w-7xl mx-auto">
+            <div class="glass-card rounded-[3rem] p-12 md:p-20 relative overflow-hidden">
+                <div class="grid md:grid-cols-2 gap-16 items-center">
+                    <div data-aos="fade-right">
+                        <h2 class="text-5xl font-extrabold mb-8 leading-tight">Keling, birgalikda <br> ajoyib loyiha
+                            <span class="gradient-text">yarataylik</span>.</h2>
+                        <div class="space-y-6">
+                            <div class="flex items-center space-x-6">
+                                <div
+                                    class="h-14 w-14 glass-card rounded-2xl flex items-center justify-center text-indigo-400">
+                                    <i class="fas fa-envelope text-xl"></i></div>
+                                <div>
+                                    <p class="text-xs opacity-50 uppercase font-bold tracking-widest">Menga yozing</p>
+                                    <p class="text-lg font-bold">ayarkulov4@gmail.com</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <form onsubmit="handleContact(event)" class="space-y-4" data-aos="fade-left">
+                        <div class="grid grid-cols-2 gap-4">
+                            <input type="text" id="contact-name" placeholder="Ism" required
+                                class="bg-white/5 border border-white/10 rounded-2xl px-6 py-4 focus:border-indigo-500 outline-none w-full transition-all">
+                            <input type="email" id="contact-email" placeholder="Email" required
+                                class="bg-white/5 border border-white/10 rounded-2xl px-6 py-4 focus:border-indigo-500 outline-none w-full transition-all">
+                        </div>
+                        <textarea id="contact-message" placeholder="Xabaringiz..." rows="4" required
+                            class="bg-white/5 border border-white/10 rounded-2xl px-6 py-4 focus:border-indigo-500 outline-none w-full transition-all"></textarea>
+                        <button type="submit"
+                            class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-black py-4 rounded-2xl transition-all shadow-xl shadow-indigo-600/30">
+                            XABARNI YUBORISH
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="relative py-16 mt-20 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div
+                class="glass-card rounded-[2.5rem] p-10 md:p-16 mb-10 flex flex-col md:flex-row items-center justify-between gap-10">
+                <div class="text-center md:text-left">
+                    <h2 class="text-3xl md:text-4xl font-black mb-4 gradient-text tracking-tighter">Ayarkulov</h2>
+                    <p class="opacity-60 max-w-sm mb-8 leading-relaxed">
+                        Men bilan bog'laning va orzuingizdagi raqamli mahsulotni haqiqatga aylantiramiz. Har bir piksel
+                        - bu san'at.
+                    </p>
+                    <div class="flex justify-center md:justify-start space-x-5">
+                        <a href="https://t.me/o7yarku1ovv" target="_blank"
+                            class="h-12 w-12 glass-card rounded-2xl flex items-center justify-center hover:bg-indigo-600 hover:text-white transition-all transform hover:scale-110">
+                            <i class="fab fa-telegram-plane"></i>
+                        </a>
+                        <a href="https://instagram.com/o7.yarku1ovv" target="_blank"
+                            class="h-12 w-12 glass-card rounded-2xl flex items-center justify-center hover:bg-indigo-600 hover:text-white transition-all transform hover:scale-110">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://github.com/ayarkulov" target="_blank"
+                            class="h-12 w-12 glass-card rounded-2xl flex items-center justify-center hover:bg-indigo-600 hover:text-white transition-all transform hover:scale-110">
+                            <i class="fab fa-github"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-12 text-sm uppercase font-bold tracking-[0.2em]">
+                    <div class="flex flex-col space-y-4 text-center md:text-left">
+                        <a href="#home"
+                            class="opacity-50 hover:opacity-100 hover:text-indigo-400 transition-all">Asosiy</a>
+                        <a href="#about" class="opacity-50 hover:opacity-100 hover:text-indigo-400 transition-all">Men
+                            haqimda</a>
+                    </div>
+                    <div class="flex flex-col space-y-4 text-center md:text-left">
+                        <a href="#projects"
+                            class="opacity-50 hover:opacity-100 hover:text-indigo-400 transition-all">Loyihalar</a>
+                        <a href="#contact"
+                            class="opacity-50 hover:opacity-100 hover:text-indigo-400 transition-all">Aloqa</a>
+                    </div>
+                </div>
+
+                <div class="text-center md:text-right">
+                    <div class="mb-4 opacity-40 uppercase tracking-widest text-xs">Yashash joyi:</div>
+                    <div class="font-bold text-lg mb-8 uppercase tracking-tighter">O'zbekiston, Navoiy</div>
+                    <a href="mailto:ayarkulov4@gmail.com"
+                        class="text-indigo-400 font-black border-b border-indigo-500/30 hover:border-indigo-500 transition-all">
+                        ayarkulov4@gmail.com
+                    </a>
+                </div>
+            </div>
+
+            <div
+                class="flex flex-col md:flex-row justify-between items-center px-6 gap-4 text-[10px] uppercase tracking-[0.3em] opacity-30">
+                <p>© <span id="year"></span> Ayarkulov Portfolio</p>
+                <div class="flex space-x-8">
+                    <span>DESIGN BY MAESTRO</span>
+                    <span>ALL RIGHTS RESERVED</span>
+                </div>
+            </div>
+        </div>
+        <div
+            class="absolute -bottom-24 left-1/2 -translate-x-1/2 w-[80%] h-64 bg-indigo-600/10 blur-[120px] rounded-full">
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+
+    <script>
+        function handleContact(event) {
+            event.preventDefault();
+            const name = document.getElementById('contact-name').value;
+            const email = document.getElementById('contact-email').value;
+            const message = document.getElementById('contact-message').value;
+            const mailtoUrl = `mailto:ayarkulov4@gmail.com?subject=Portfolio orqali xabar: ${name}&body=Ism: ${name}%0D%0AEmail: ${email}%0D%0AXabar: ${message}`;
+            window.location.href = mailtoUrl;
+        }
+
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        const body = document.body;
+
+        function updateTheme(isLight) {
+            if (isLight) {
+                body.classList.add('light-mode');
+                themeIcon.classList.replace('fa-moon', 'fa-sun');
+                localStorage.setItem('theme', 'light');
+            } else {
+                body.classList.remove('light-mode');
+                themeIcon.classList.replace('fa-sun', 'fa-moon');
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        themeToggle.addEventListener('click', () => {
+            updateTheme(!body.classList.contains('light-mode'));
+        });
+
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'light') updateTheme(true);
+
+        const canvas = document.getElementById("bg-canvas");
+        const ctx = canvas.getContext("2d");
+        let Input = { mouse: { x: window.innerWidth / 2, y: window.innerHeight / 2 } };
+
+        function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        document.addEventListener("mousemove", (e) => { Input.mouse.x = e.clientX; Input.mouse.y = e.clientY; });
+
+        class Segment {
+            constructor(parent, size, angle, range, stiffness) {
+                this.isSegment = true; this.parent = parent; if (typeof parent.children == "object") parent.children.push(this);
+                this.children = []; this.size = size; this.relAngle = angle; this.defAngle = angle; this.absAngle = parent.absAngle + angle;
+                this.range = range; this.stiffness = stiffness; this.x = parent.x + Math.cos(this.absAngle) * this.size; this.y = parent.y + Math.sin(this.absAngle) * this.size;
+            }
+            updateRelative(iter, flex) {
+                this.relAngle = this.relAngle - 2 * Math.PI * Math.floor((this.relAngle - this.defAngle) / 2 / Math.PI + 1 / 2);
+                if (flex) this.relAngle = Math.min(this.defAngle + this.range / 2, Math.max(this.defAngle - this.range / 2, (this.relAngle - this.defAngle) / this.stiffness + this.defAngle));
+                this.absAngle = this.parent.absAngle + this.relAngle;
+                this.x = this.parent.x + Math.cos(this.absAngle) * this.size; this.y = this.parent.y + Math.sin(this.absAngle) * this.size;
+                if (iter) for (let child of this.children) child.updateRelative(iter, flex);
+            }
+            draw(iter) {
+                ctx.beginPath(); ctx.moveTo(this.parent.x, this.parent.y); ctx.lineTo(this.x, this.y); ctx.stroke();
+                if (iter) for (let child of this.children) child.draw(true);
+            }
+            follow(iter) {
+                let x = this.parent.x, y = this.parent.y; let dist = Math.sqrt((this.x - x) ** 2 + (this.y - y) ** 2);
+                this.x = x + this.size * (this.x - x) / dist; this.y = y + this.size * (this.y - y) / dist;
+                this.absAngle = Math.atan2(this.y - y, this.x - x); this.relAngle = this.absAngle - this.parent.absAngle;
+                this.updateRelative(false, true); if (iter) for (let child of this.children) child.follow(true);
+            }
+        }
+
+        class LimbSystem {
+            constructor(end, length, speed, creature) {
+                this.end = end; this.length = Math.max(1, length); this.creature = creature; this.speed = speed;
+                creature.systems.push(this); this.nodes = []; let node = end;
+                for (let i = 0; i < length; i++) { this.nodes.unshift(node); node = node.parent; if (!node.isSegment) break; }
+                this.hip = this.nodes[0].parent;
+            }
+            moveTo(x, y) {
+                this.nodes[0].updateRelative(true, true); let dist = Math.sqrt((x - this.end.x) ** 2 + (y - this.end.y) ** 2);
+                let len = Math.max(0, dist - this.speed); let tx = x, ty = y;
+                for (let i = this.nodes.length - 1; i >= 0; i--) {
+                    let node = this.nodes[i]; let ang = Math.atan2(node.y - ty, node.x - tx);
+                    node.x = tx + len * Math.cos(ang); node.y = ty + len * Math.sin(ang); tx = node.x; ty = node.y; len = node.size;
+                }
+                for (let node of this.nodes) {
+                    node.absAngle = Math.atan2(node.y - node.parent.y, node.x - node.parent.x);
+                    node.relAngle = node.absAngle - node.parent.absAngle;
+                    for (let c of node.children) if (!this.nodes.includes(c)) c.updateRelative(true, false);
+                }
+            }
+            update() { this.moveTo(Input.mouse.x, Input.mouse.y); }
+        }
+
+        class LegSystem extends LimbSystem {
+            constructor(end, length, speed, creature) {
+                super(end, length, speed, creature); this.goalX = end.x; this.goalY = end.y; this.step = 0; this.forwardness = 0;
+                this.reach = 0.9 * Math.sqrt((this.end.x - this.hip.x) ** 2 + (this.end.y - this.hip.y) ** 2);
+                let relAngle = this.creature.absAngle - Math.atan2(this.end.y - this.hip.y, this.end.x - this.hip.x);
+                relAngle -= 2 * Math.PI * Math.floor(relAngle / 2 / Math.PI + 1 / 2);
+                this.swing = -relAngle + (2 * (relAngle < 0) - 1) * Math.PI / 2; this.swingOffset = this.creature.absAngle - this.hip.absAngle;
+            }
+            update() {
+                this.moveTo(this.goalX, this.goalY);
+                if (this.step == 0) {
+                    let dist = Math.sqrt((this.end.x - this.goalX) ** 2 + (this.end.y - this.goalY) ** 2);
+                    if (dist > 1) {
+                        this.step = 1; this.goalX = this.hip.x + this.reach * Math.cos(this.swing + this.hip.absAngle + this.swingOffset) + (2 * Math.random() - 1) * this.reach / 2;
+                        this.goalY = this.hip.y + this.reach * Math.sin(this.swing + this.hip.absAngle + this.swingOffset) + (2 * Math.random() - 1) * this.reach / 2;
+                    }
+                } else {
+                    let theta = Math.atan2(this.end.y - this.hip.y, this.end.x - this.hip.x) - this.hip.absAngle;
+                    let f2 = Math.sqrt((this.end.x - this.hip.x) ** 2 + (this.end.y - this.hip.y) ** 2) * Math.cos(theta);
+                    if (Math.abs(this.forwardness - f2) ** 2 < 1) { this.step = 0; this.goalX = this.hip.x + (this.end.x - this.hip.x); this.goalY = this.hip.y + (this.end.y - this.hip.y); }
+                    this.forwardness = f2;
+                }
+            }
+        }
+
+        class Creature {
+            constructor(x, y, angle, fAccel, fFric, fRes, fThresh, rAccel, rFric, rRes, rThresh) {
+                this.x = x; this.y = y; this.absAngle = angle; this.fSpeed = 0; this.fAccel = fAccel; this.fFric = fFric; this.fRes = fRes; this.fThresh = fThresh;
+                this.rSpeed = 0; this.rAccel = rAccel; this.rFric = rFric; this.rRes = rRes; this.rThresh = rThresh; this.children = []; this.systems = [];
+            }
+            follow(x, y) {
+                let dist = Math.sqrt((this.x - x) ** 2 + (this.y - y) ** 2); let angle = Math.atan2(y - this.y, x - this.x);
+                let accel = this.fAccel; if (this.systems.length > 0) { let sum = 0; for (let s of this.systems) sum += (s.step == 0); accel *= sum / this.systems.length; }
+                this.fSpeed += accel * (dist > this.fThresh); this.fSpeed *= 1 - this.fRes; this.speed = Math.max(0, this.fSpeed - this.fFric);
+                let dif = this.absAngle - angle; dif -= 2 * Math.PI * Math.floor(dif / (2 * Math.PI) + 1 / 2);
+                if (Math.abs(dif) > this.rThresh && dist > this.fThresh) this.rSpeed -= this.rAccel * (2 * (dif > 0) - 1);
+                this.rSpeed *= 1 - this.rRes; if (Math.abs(this.rSpeed) > this.rFric) this.rSpeed -= this.rFric * (2 * (this.rSpeed > 0) - 1); else this.rSpeed = 0;
+                this.absAngle += this.rSpeed; this.x += this.speed * Math.cos(this.absAngle); this.y += this.speed * Math.sin(this.absAngle);
+                this.absAngle += Math.PI; for (let child of this.children) child.follow(true, true); for (let s of this.systems) s.update(); this.absAngle -= Math.PI; this.draw(true);
+            }
+            draw(iter) {
+                let r = 4; ctx.beginPath(); ctx.arc(this.x, this.y, r, Math.PI / 4 + this.absAngle, 7 * Math.PI / 4 + this.absAngle);
+                ctx.lineTo(this.x + r * Math.cos(this.absAngle) * Math.sqrt(2), this.y + r * Math.sin(this.absAngle) * Math.sqrt(2));
+                ctx.lineTo(this.x + r * Math.cos(Math.PI / 4 + this.absAngle), this.y + r * Math.sin(Math.PI / 4 + this.absAngle)); ctx.stroke();
+                if (iter) for (let child of this.children) child.draw(true);
+            }
+        }
+
+        let critter;
+        function setupLizard(size, legs, tail) {
+            let s = size; critter = new Creature(window.innerWidth / 2, window.innerHeight / 2, 0, s * 10, s * 2, 0.5, 16, 0.5, 0.085, 0.5, 0.3);
+            let spinal = critter;
+            for (let i = 0; i < 6; i++) {
+                spinal = new Segment(spinal, s * 4, 0, 3.1415 * 2 / 3, 1.1);
+                for (let ii = -1; ii <= 1; ii += 2) { let node = new Segment(spinal, s * 3, ii, 0.1, 2); for (let iii = 0; iii < 3; iii++) node = new Segment(node, s * 0.1, -ii * 0.1, 0.1, 2); }
+            }
+            for (let i = 0; i < legs; i++) {
+                if (i > 0) for (let ii = 0; ii < 6; ii++) spinal = new Segment(spinal, s * 4, 0, 1.571, 1.5);
+                for (let ii = -1; ii <= 1; ii += 2) {
+                    let node = new Segment(spinal, s * 12, ii * 0.785, 0, 8); node = new Segment(node, s * 16, -ii * 0.785, 6.28, 1);
+                    node = new Segment(node, s * 16, ii * 1.571, 3.1415, 2); for (let iii = 0; iii < 4; iii++) new Segment(node, s * 4, (iii / 3 - 0.5) * 1.571, 0.1, 4);
+                    new LegSystem(node, 3, s * 12, critter);
+                }
+            }
+            for (let i = 0; i < tail; i++) {
+                spinal = new Segment(spinal, s * 4, 0, 3.1415 * 2 / 3, 1.1);
+                for (let ii = -1; ii <= 1; ii += 2) { let node = new Segment(spinal, s * 3, ii, 0.1, 2); for (let iii = 0; iii < 3; iii++) node = new Segment(node, s * 3 * (tail - i) / tail, -ii * 0.1, 0.1, 2); }
+            }
+            function animate() { ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--canvas-stroke'); critter.follow(Input.mouse.x, Input.mouse.y); requestAnimationFrame(animate); }
+            animate();
+        }
+
+        window.onload = () => {
+            const legNum = Math.floor(1 + Math.random() * 6); setupLizard(6 / Math.sqrt(legNum), legNum, Math.floor(4 + Math.random() * legNum * 4));
+            AOS.init({ duration: 800, once: true, offset: 100 }); document.getElementById('year').textContent = new Date().getFullYear();
+        };
+
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (nav) {
+                if (window.scrollY > 100) { nav.classList.add('py-2', 'backdrop-blur-xl'); nav.classList.remove('py-4'); }
+                else { nav.classList.add('py-4'); nav.classList.remove('py-2', 'backdrop-blur-xl'); }
+            }
+        });
+
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.createElement('div');
+        mobileMenu.className = 'fixed inset-0 z-[150] bg-black/95 flex flex-col items-center justify-center space-y-8 text-2xl font-bold hidden';
+        mobileMenu.innerHTML = `<button class="absolute top-10 right-10 text-4xl">&times;</button><a href="#home" onclick="toggleMenu()">ASOSIY</a><a href="#about" onclick="toggleMenu()">MEN HAQIMDA</a><a href="#skills" onclick="toggleMenu()">KO'NIKMALAR</a><a href="#projects" onclick="toggleMenu()">LOYIHALAR</a><a href="#contact" onclick="toggleMenu()">BOG'LANISH</a>`;
+        document.body.appendChild(mobileMenu);
+        function toggleMenu() { mobileMenu.classList.toggle('hidden'); document.body.style.overflow = mobileMenu.classList.contains('hidden') ? 'auto' : 'hidden'; }
+        if (menuBtn) menuBtn.addEventListener('click', toggleMenu);
+        const closeBtn = mobileMenu.querySelector('button');
+        if (closeBtn) closeBtn.addEventListener('click', toggleMenu);
+    </script>
+</body>
+
+</html>
